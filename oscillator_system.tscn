@@ -1,0 +1,32 @@
+[gd_scene load_steps=3 format=3 uid="uid://og3dtw2xj3bm"]
+
+[ext_resource type="Texture2D" uid="uid://btmq6is8r11t5" path="res://icon.svg" id="1_fc8ag"]
+[ext_resource type="Script" uid="uid://bet78u3f8q7cb" path="res://oscillation.gd" id="2_dthh3"]
+
+[node name="OscillatorSystem" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(500, 250)
+texture = ExtResource("1_fc8ag")
+script = ExtResource("2_dthh3")
+displacement = 100.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="SliderC" type="HSlider" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 16.0
+grow_horizontal = 2
+
+[node name="SliderK" type="HSlider" parent="CanvasLayer"]
+modulate = Color(0.1254902, 1, 1, 1)
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 25.0
+offset_bottom = 41.0
+grow_horizontal = 2
+value = 100.0
+
+[connection signal="value_changed" from="CanvasLayer/SliderC" to="Sprite2D" method="_on_slider_c_value_changed"]
+[connection signal="value_changed" from="CanvasLayer/SliderK" to="Sprite2D" method="_on_slider_k_value_changed"]
